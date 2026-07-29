@@ -180,7 +180,7 @@ function Admin() {
               <i className="bi bi-gear"></i>
             </button>
             <div className="profile-card">
-              <div className="avatar">AD</div>
+              <div className="avatar">DS</div>
               <div>
                 <strong>Dr. Deekshitha</strong>
                 <p>Admin</p>
