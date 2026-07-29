@@ -1,14 +1,59 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Login.css';
-import { FaShieldAlt, FaHospital, FaUser, FaPlus } from 'react-icons/fa';
+import { FaShieldAlt, FaHospital, FaUser, FaPlus, FaTimes } from 'react-icons/fa';
 
 function Login() {
   const navigate = useNavigate();
+  const [activeRole, setActiveRole] = useState(null);
+  const [loginId, setLoginId] = useState('');
+  const [password, setPassword] = useState('');
 
-  const handleRoleSelection = (rolePath) => {
-    navigate(rolePath);
+  const handleCardClick = (role) => {
+    setActiveRole(role);
+    setLoginId('');
+    setPassword('');
   };
+
+  const handleCloseModal = () => {
+    setActiveRole(null);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert(`Simulating login for ${activeRole} with ID/Aadhar: ${loginId}`);
+    setActiveRole(null);
+  };
+
+  const getRoleDetails = () => {
+    switch (activeRole) {
+      case 'admin':
+        return {
+          title: 'Admin Login',
+          icon: <FaShieldAlt />,
+          idLabel: 'Admin ID',
+          idPlaceholder: 'Enter Admin ID'
+        };
+      case 'hospital':
+        return {
+          title: 'Hospital Login',
+          icon: <FaHospital />,
+          idLabel: 'Hospital ID',
+          idPlaceholder: 'Enter Hospital ID or Email'
+        };
+      case 'patient':
+        return {
+          title: 'Patient Login',
+          icon: <FaUser />,
+          idLabel: 'Aadhar Number',
+          idPlaceholder: 'Enter 12-digit Aadhar Number'
+        };
+      default:
+        return null;
+    }
+  };
+
+  const modalDetails = getRoleDetails();
 
   return (
     <div className="login-selection-container">
@@ -45,7 +90,7 @@ function Login() {
         {/* Role Cards List */}
         <div className="role-cards-container">
           {/* Card 1: Admin */}
-          <div className="role-card" onClick={() => handleRoleSelection('/login/admin')}>
+          <div className="role-card" onClick={() => handleCardClick('admin')}>
             <div className="role-icon-wrapper">
               <FaShieldAlt className="role-icon" />
             </div>
@@ -56,7 +101,7 @@ function Login() {
           </div>
 
           {/* Card 2: Hospital */}
-          <div className="role-card" onClick={() => handleRoleSelection('/login/hospital')}>
+          <div className="role-card" onClick={() => handleCardClick('hospital')}>
             <div className="role-icon-wrapper">
               <FaHospital className="role-icon" />
             </div>
@@ -67,7 +112,7 @@ function Login() {
           </div>
 
           {/* Card 3: Patient */}
-          <div className="role-card" onClick={() => handleRoleSelection('/login/patient')}>
+          <div className="role-card" onClick={() => handleCardClick('patient')}>
             <div className="role-icon-wrapper">
               <FaUser className="role-icon" />
             </div>
@@ -78,6 +123,52 @@ function Login() {
           </div>
         </div>
       </div>
+
+      {/* Modal Popup Overlay */}
+      {activeRole && modalDetails && (
+        <div className="modal-overlay" onClick={handleCloseModal}>
+          <div className="modal-dialog" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close-btn" onClick={handleCloseModal} aria-label="Close modal">
+              <FaTimes />
+            </button>
+            <div className="modal-header">
+              <div className="modal-icon-wrapper">
+                {modalDetails.icon}
+              </div>
+              <h2 className="modal-title">{modalDetails.title}</h2>
+              <p className="modal-subtitle">Secure access verification</p>
+            </div>
+            <form className="modal-form" onSubmit={handleSubmit}>
+              <div className="modal-input-group">
+                <label className="modal-input-label">{modalDetails.idLabel}</label>
+                <input 
+                  type="text" 
+                  className="modal-input"
+                  placeholder={modalDetails.idPlaceholder}
+                  value={loginId}
+                  onChange={(e) => setLoginId(e.target.value)}
+                  required 
+                />
+              </div>
+              <div className="modal-input-group">
+                <label className="modal-input-label">Password</label>
+                <input 
+                  type="password" 
+                  className="modal-input"
+                  placeholder="Enter Password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required 
+                />
+              </div>
+              <div className="modal-buttons">
+                <button type="button" className="btn-modal-cancel" onClick={handleCloseModal}>Cancel</button>
+                <button type="submit" className="btn-modal-submit">Login</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Heartbeat Line SVG at bottom */}
       <div className="heartbeat-container">
