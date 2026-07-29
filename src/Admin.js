@@ -182,7 +182,7 @@ function Admin() {
             <div className="profile-card">
               <div className="avatar">AD</div>
               <div>
-                <strong>Dr. Amina</strong>
+                <strong>Dr. Deekshitha</strong>
                 <p>Admin</p>
               </div>
               <i className="bi bi-chevron-down"></i>
