@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Login.css';
-import { FaShieldAlt, FaHospital, FaUser, FaPlus, FaTimes } from 'react-icons/fa';
+import { FaShieldAlt, FaHospital, FaUser, FaPlus, FaTimes, FaArrowLeft } from 'react-icons/fa';
 
 function Login() {
   const navigate = useNavigate();
@@ -73,6 +73,11 @@ function Login() {
 
       {/* Main Glassmorphism Card */}
       <div className="login-selection-card">
+        {/* Back Arrow */}
+        <button className="card-back-btn" onClick={() => navigate('/')} aria-label="Back to home">
+          <FaArrowLeft />
+        </button>
+
         {/* Top Logo */}
         <div className="login-logo" onClick={() => navigate('/')}>
           <div className="logo-icon-bg">
@@ -121,6 +126,11 @@ function Login() {
               <p className="role-desc">Patient portal access</p>
             </div>
           </div>
+        </div>
+
+        {/* Sign Up Option */}
+        <div className="login-footer">
+          <p>Don't have an account? <span className="signup-link" onClick={() => navigate('/register')}>Sign Up</span></p>
         </div>
       </div>
 

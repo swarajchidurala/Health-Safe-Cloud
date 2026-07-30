@@ -115,7 +115,7 @@ function Landing() {
             </li>
             <li className="nav-actions">
               <button className="btn-login" onClick={() => { closeMobileMenu(); navigate('/login'); }}>Login</button>
-              <button className="btn-get-started" onClick={closeMobileMenu}>Get Started</button>
+              <button className="btn-get-started" onClick={() => { closeMobileMenu(); navigate('/register'); }}>Sign Up</button>
             </li>
           </ul>
         </nav>
@@ -135,8 +135,8 @@ function Landing() {
               Empowering people and hospitals to securely store, share, and manage patient health records in the cloud with top-tier encryption.
             </p>
             <div className="hero-buttons">
-              <button className="btn-hero-primary">Get Started</button>
-              <button className="btn-hero-secondary">Learn More</button>
+              <button className="btn-hero-primary" onClick={() => { closeMobileMenu(); navigate('/register'); }}>Sign Up</button>
+              <button className="btn-hero-secondary" onClick={() => { closeMobileMenu(); navigate('/login'); }}>Login</button>
             </div>
           </div>
 

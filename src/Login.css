@@ -6,15 +6,15 @@
   --text-dark: #1E293B;
   --text-light: #64748B;
   --border-color: #E2E8F0;
-  
+
   --shadow-card: 0 20px 40px -15px rgba(30, 41, 59, 0.08);
   --shadow-card-hover: 0 25px 50px -12px rgba(37, 99, 235, 0.2);
   --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
   --blue-glow: 0 0 20px rgba(37, 99, 235, 0.15);
-  
+
   --border-radius-card: 18px;
   --border-radius-inner: 12px;
-  
+
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --font-family: 'Poppins', sans-serif;
 }
@@ -24,6 +24,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -58,9 +59,11 @@
   0% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-20px) rotate(180deg);
   }
+
   100% {
     transform: translateY(0px) rotate(360deg);
   }
@@ -104,10 +107,12 @@
     transform: translate(-50%, -50%) scale(1);
     opacity: 0.8;
   }
+
   50% {
     transform: translate(-50%, -50%) scale(1.05);
     opacity: 1;
   }
+
   100% {
     transform: translate(-50%, -50%) scale(1);
     opacity: 0.8;
@@ -136,6 +141,7 @@
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -152,8 +158,8 @@
   border-radius: 28px;
   box-shadow: var(--shadow-glass), var(--shadow-card);
   width: 100%;
-  max-width: 520px;
-  padding: 3rem 2.5rem;
+  max-width: 480px;
+  padding: 2.25rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -166,7 +172,7 @@
   align-items: center;
   gap: 0.6rem;
   cursor: pointer;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   transition: var(--transition);
 }
 
@@ -203,18 +209,18 @@
 /* Header */
 .login-header {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .login-heading {
-  font-size: 40px;
+  font-size: 36px;
   font-weight: 700;
   color: var(--text-dark);
   margin-bottom: 0.25rem;
 }
 
 .login-subtitle {
-  font-size: 18px;
+  font-size: 16px;
   color: var(--text-light);
   font-weight: 400;
 }
@@ -223,22 +229,22 @@
 .role-cards-container {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
   width: 100%;
 }
 
 .role-card {
   width: 100%;
-  max-width: 420px;
-  height: 110px;
+  max-width: 380px;
+  height: 90px;
   margin: 0 auto;
   background: var(--white);
   border: 1px solid var(--border-color);
   border-radius: var(--border-radius-card);
-  padding: 1.5rem;
+  padding: 1.15rem 1.25rem;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   cursor: pointer;
   box-shadow: var(--shadow-card);
   transition: var(--transition);
@@ -246,15 +252,15 @@
 
 /* Icons inside rounded light blue square */
 .role-icon-wrapper {
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   background-color: rgba(37, 99, 235, 0.08);
   color: var(--primary);
   border-radius: var(--border-radius-inner);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   flex-shrink: 0;
   transition: var(--transition);
 }
@@ -267,7 +273,7 @@
 }
 
 .role-title {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 600;
   color: var(--text-dark);
   line-height: 1.2;
@@ -276,7 +282,7 @@
 }
 
 .role-desc {
-  font-size: 16px;
+  font-size: 14px;
   color: var(--text-light);
   font-weight: 400;
 }
@@ -318,6 +324,7 @@
   0% {
     stroke-dashoffset: 1200;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -546,12 +553,12 @@
   .role-desc {
     font-size: 14px;
   }
-  
+
   .modal-dialog {
     padding: 2rem 1.5rem;
     border-radius: 20px;
   }
-  
+
   .modal-title {
     font-size: 22px;
   }
@@ -582,4 +589,71 @@
   .role-icon-wrapper {
     margin-bottom: 0.25rem;
   }
+}
+
+/* Login Selection Card Footer */
+.login-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-light);
+}
+
+.login-footer p {
+  margin: 0;
+}
+
+.signup-link {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 0.25rem;
+  transition: var(--transition);
+  position: relative;
+  display: inline-block;
+}
+
+.signup-link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: var(--primary);
+  transition: var(--transition);
+}
+
+.signup-link:hover {
+  color: var(--secondary);
+}
+
+.signup-link:hover::after {
+  width: 100%;
+  background-color: var(--secondary);
+}
+
+/* Card Back Arrow Button */
+.card-back-btn {
+  position: absolute;
+  top: 2.5rem;
+  left: 1.5rem;
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.card-back-btn:hover {
+  background-color: rgba(30, 41, 59, 0.05);
+  color: var(--primary);
+  transform: translateX(-2px);
 }
