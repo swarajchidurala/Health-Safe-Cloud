@@ -22,6 +22,13 @@ function Login() {
   const handleSubmit = (e) => {
     e.preventDefault();
     alert(`Simulating login for ${activeRole} with ID/Aadhar: ${loginId}`);
+    if (activeRole === 'admin') {
+      navigate('/admin');
+    } else if (activeRole === 'hospital') {
+      navigate('/hospital');
+    } else if (activeRole === 'patient') {
+      navigate('/patient');
+    }
     setActiveRole(null);
   };
 
@@ -157,7 +164,6 @@ function Login() {
                   placeholder={modalDetails.idPlaceholder}
                   value={loginId}
                   onChange={(e) => setLoginId(e.target.value)}
-                  required 
                 />
               </div>
               <div className="modal-input-group">
@@ -168,12 +174,11 @@ function Login() {
                   placeholder="Enter Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  required 
                 />
               </div>
               <div className="modal-buttons">
                 <button type="button" className="btn-modal-cancel" onClick={handleCloseModal}>Cancel</button>
-                <button type="submit" className="btn-modal-submit">Login</button>
+                <button type="submit" className="btn-modal-submit" >Login</button>
               </div>
             </form>
           </div>

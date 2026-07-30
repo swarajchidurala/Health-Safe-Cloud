@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './Admin.css';
 
 const navItems = [
@@ -23,6 +24,7 @@ const stats = [
 ];
 
 function Admin() {
+  const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const lineChartRef = useRef(null);
   const barChartRef = useRef(null);
@@ -30,6 +32,12 @@ function Admin() {
   const lineChartInstance = useRef(null);
   const barChartInstance = useRef(null);
   const doughnutChartInstance = useRef(null);
+
+  const handleNavClick = (itemName) => {
+    if (itemName === 'Logout') {
+      navigate('/login');
+    }
+  };
 
   useEffect(() => {
     const Chart = window.Chart;
@@ -140,7 +148,15 @@ function Admin() {
 
         <nav className="sidebar-nav">
           {navItems.map((item) => (
-            <a href="#" className={`nav-link ${item.active ? 'active' : ''}`} key={item.name}>
+            <a 
+              href="#" 
+              className={`nav-link ${item.active ? 'active' : ''}`} 
+              key={item.name}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick(item.name);
+              }}
+            >
               <i className={`bi ${item.icon}`}></i>
               <span>{item.name}</span>
             </a>
