@@ -15,6 +15,10 @@ function App() {
       </Routes>
     </Router>
   );
+import Admin from './Admin.js';
+
+function App() {
+  return <Admin />;
 }
 
 export default App;
