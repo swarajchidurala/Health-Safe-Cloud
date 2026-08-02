@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Hospital.css';
 
+
 const navItems = [
   { name: 'Dashboard', icon: 'bi-grid-1x2-fill', active: true },
   { name: 'Doctor Directory', icon: 'bi-person-badge' },
@@ -35,11 +36,24 @@ function Hospital() {
   const patientTypeChartInstance = useRef(null);
 
   const handleNavClick = (itemName) => {
-    if (itemName === 'Logout') {
-      navigate('/login');
-    }
-  };
-
+  if (itemName === 'Doctor Directory') {
+    navigate('/doctor-directory');
+  } else if (itemName === 'Patient Records') {
+    navigate('/patient-records');
+  }  else if (itemName === 'Ward Management') {
+    navigate('/ward-management');
+  } else if (itemName === 'Appointments') {
+    navigate('/appointments');
+  } else if (itemName === 'Lab Reports') {
+    navigate('/lab-reports');
+  } else if (itemName === 'Billing & Invoices') {
+    navigate('/billing-invoices');
+  } else if (itemName === 'Settings') {
+    navigate('/settings');
+  }else if (itemName === 'Logout') {
+    navigate('/login');
+  }
+};
   useEffect(() => {
     const Chart = window.Chart;
 
