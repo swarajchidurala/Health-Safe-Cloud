@@ -1,6 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Routes, Route, useLocation } from 'react-router-dom';
 import './Hospital.css';
+import Appointments from '../Patient/Appointments.jsx';
+import WardManagement from './WardManagement.js';
+import LabReport from './LabReports.js';
+import Billing from './BillingInvoices.js';
+import Settings from './Settings.js';
+import Doctor from './DoctorDirectory.js';
+import PatientRecord from './PatientRecords.js';
+
+
+
 
 const navItems = [
   { name: 'Dashboard', icon: 'bi-grid-1x2-fill', active: true },
@@ -25,6 +35,7 @@ const stats = [
 
 function Hospital() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const admissionsChartRef = useRef(null);
   const departmentChartRef = useRef(null);
@@ -35,11 +46,24 @@ function Hospital() {
   const patientTypeChartInstance = useRef(null);
 
   const handleNavClick = (itemName) => {
-    if (itemName === 'Logout') {
+    if (itemName === 'Doctor Directory') {
+      navigate('/hospital/doctor-directory');
+    } else if (itemName === 'Patient Records') {
+      navigate('/hospital/patient-records');
+    } else if (itemName === 'Ward Management') {
+      navigate('/hospital/ward-management');
+    } else if (itemName === 'Appointments') {
+      navigate('/hospital/appointments');
+    } else if (itemName === 'Lab Reports') {
+      navigate('/hospital/lab-reports');
+    } else if (itemName === 'Billing & Invoices') {
+      navigate('/hospital/billing-invoices');
+    } else if (itemName === 'Settings') {
+      navigate('/hospital/settings');
+    } else if (itemName === 'Logout') {
       navigate('/login');
     }
   };
-
   useEffect(() => {
     const Chart = window.Chart;
 
@@ -156,9 +180,10 @@ function Hospital() {
     };
   }, []);
 
+  const isDashboard = location.pathname === '/hospital' || location.pathname === '/hospital/';
+
   return (
     <div className="hospital-shell">
-      {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <div className="brand-box">
@@ -197,100 +222,111 @@ function Hospital() {
         </div>
       </aside>
 
-      {/* Main Content */}
       <main className="content-area">
-        <header className="topbar">
-          <div className="topbar-left">
-            <button className="sidebar-toggle" type="button" onClick={() => setSidebarOpen(true)}>
-              <i className="bi bi-list"></i>
-            </button>
-            <label className="search-box">
-              <i className="bi bi-search"></i>
-              <input type="text" placeholder="Search patient files, doctors..." />
-            </label>
-          </div>
+        {isDashboard ? (
+          <>
+            <header className="topbar">
+              <div className="topbar-left">
+                <button className="sidebar-toggle" type="button" onClick={() => setSidebarOpen(true)}>
+                  <i className="bi bi-list"></i>
+                </button>
+                <label className="search-box">
+                  <i className="bi bi-search"></i>
+                  <input type="text" placeholder="Search patient files, doctors..." />
+                </label>
+              </div>
 
-          <div className="topbar-right">
-            <button className="icon-button" type="button" aria-label="Notifications">
-              <i className="bi bi-bell"></i>
-              <span className="badge">4</span>
-            </button>
-            <button className="icon-button" type="button" aria-label="Messages">
-              <i className="bi bi-chat-left-dots"></i>
-              <span className="badge">2</span>
-            </button>
-            <div className="profile-card">
-              <div className="avatar">CH</div>
+              <div className="topbar-right">
+                <button className="icon-button" type="button" aria-label="Notifications">
+                  <i className="bi bi-bell"></i>
+                  <span className="badge">4</span>
+                </button>
+                <button className="icon-button" type="button" aria-label="Messages">
+                  <i className="bi bi-chat-left-dots"></i>
+                  <span className="badge">2</span>
+                </button>
+                <div className="profile-card">
+                  <div className="avatar">CH</div>
+                  <div>
+                    <strong>City Care Admin</strong>
+                    <p>Hospital Staff</p>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <section className="page-header">
               <div>
-                <strong>City Care Admin</strong>
-                <p>Hospital Staff</p>
+                <p className="eyebrow">Facility dashboard</p>
+                <h1>Hospital Dashboard</h1>
               </div>
-            </div>
-          </div>
-        </header>
-
-        <section className="page-header">
-          <div>
-            <p className="eyebrow">Facility dashboard</p>
-            <h1>Hospital Dashboard</h1>
-          </div>
-          <div className="header-actions">
-            <button className="btn btn-secondary rounded-pill me-2" type="button">Print Status</button>
-            <button className="btn btn-primary rounded-pill" type="button">+ Admit Patient</button>
-          </div>
-        </section>
-
-        {/* Stats Grid */}
-        <section className="stats-grid">
-          {stats.map((stat, index) => (
-            <article className={`stat-card ${stat.alert ? 'alert' : ''} ${index % 2 === 0 ? 'accent' : ''}`} key={stat.title}>
-              <div className="stat-card-top">
-                <span>{stat.title}</span>
-                <span className={`trend ${stat.alert ? 'alert-text' : 'info-text'}`}>{stat.growth}</span>
+              <div className="header-actions">
+                <button className="btn btn-secondary rounded-pill me-2" type="button">Print Status</button>
+                <button className="btn btn-primary rounded-pill" type="button">+ Admit Patient</button>
               </div>
-              <h3>{stat.value}</h3>
-            </article>
-          ))}
-        </section>
+            </section>
 
-        {/* Charts Grid */}
-        <section className="charts-grid">
-          <article className="panel panel-large">
-            <div className="panel-header">
-              <div>
-                <p className="eyebrow">Weekly overview</p>
-                <h2>Patient Admissions</h2>
-              </div>
-            </div>
-            <div className="chart-box">
-              <canvas ref={admissionsChartRef}></canvas>
-            </div>
-          </article>
+            <section className="stats-grid">
+              {stats.map((stat, index) => (
+                <article className={`stat-card ${stat.alert ? 'alert' : ''} ${index % 2 === 0 ? 'accent' : ''}`} key={stat.title}>
+                  <div className="stat-card-top">
+                    <span>{stat.title}</span>
+                    <span className={`trend ${stat.alert ? 'alert-text' : 'info-text'}`}>{stat.growth}</span>
+                  </div>
+                  <h3>{stat.value}</h3>
+                </article>
+              ))}
+            </section>
 
-          <article className="panel">
-            <div className="panel-header">
-              <div>
-                <p className="eyebrow">Beds overview</p>
-                <h2>Bed Occupancy by Ward</h2>
-              </div>
-            </div>
-            <div className="chart-box">
-              <canvas ref={departmentChartRef}></canvas>
-            </div>
-          </article>
+            <section className="charts-grid">
+              <article className="panel panel-large">
+                <div className="panel-header">
+                  <div>
+                    <p className="eyebrow">Weekly overview</p>
+                    <h2>Patient Admissions</h2>
+                  </div>
+                </div>
+                <div className="chart-box">
+                  <canvas ref={admissionsChartRef}></canvas>
+                </div>
+              </article>
 
-          <article className="panel">
-            <div className="panel-header">
-              <div>
-                <p className="eyebrow">Financial summary</p>
-                <h2>Insurance & Billing Distribution</h2>
-              </div>
-            </div>
-            <div className="chart-box chart-box-donut">
-              <canvas ref={patientTypeChartRef}></canvas>
-            </div>
-          </article>
-        </section>
+              <article className="panel">
+                <div className="panel-header">
+                  <div>
+                    <p className="eyebrow">Beds overview</p>
+                    <h2>Bed Occupancy by Ward</h2>
+                  </div>
+                </div>
+                <div className="chart-box">
+                  <canvas ref={departmentChartRef}></canvas>
+                </div>
+              </article>
+
+              <article className="panel">
+                <div className="panel-header">
+                  <div>
+                    <p className="eyebrow">Financial summary</p>
+                    <h2>Insurance & Billing Distribution</h2>
+                  </div>
+                </div>
+                <div className="chart-box chart-box-donut">
+                  <canvas ref={patientTypeChartRef}></canvas>
+                </div>
+              </article>
+            </section>
+          </>
+        ) : (
+          <Routes>
+            <Route path="appointments" element={<Appointments />} />
+            <Route path="ward-management" element={<WardManagement />} />
+            <Route path="lab-reports" element={<LabReport />} />
+            <Route path="billing-invoices" element={<Billing />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="doctor-directory" element={<Doctor />} />
+            <Route path="patient-records" element={<PatientRecord />} />
+          </Routes>
+        )}
       </main>
     </div>
   );
